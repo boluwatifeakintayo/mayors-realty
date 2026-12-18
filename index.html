@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mayor's Realty Global Limited — Your Key to Global Properties</title>
+<meta name="description" content="Registered & verified real estate company (RC: 8902603). Property sales, land investment, commercial real estate, joint ventures and Airbnb management. Trust is our cornerstone." />
+<link rel="icon" href="assets/logo-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-mark.png" alt="Mayor's Realty logo" />
+      <div class="brand-name">Mayor's Realty<span>Global Limited</span></div>
+    </a>
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html" style="color:var(--ink)">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn-wa" href="https://wa.me/2347052564900" target="_blank" rel="noopener">WhatsApp Us</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-slider" aria-hidden="true">
+    <div class="hero-track" id="hero-track">
+      <div class="hero-slide" style="background-image:url('assets/hero-1.jpg')"></div>
+      <div class="hero-slide" style="background-image:url('assets/hero-2.jpg')"></div>
+      <div class="hero-slide" style="background-image:url('assets/hero-3.jpg')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-dots" id="hero-dots">
+      <button class="hero-dot active" type="button" data-i="0" aria-label="Slide 1"></button>
+      <button class="hero-dot" type="button" data-i="1" aria-label="Slide 2"></button>
+      <button class="hero-dot" type="button" data-i="2" aria-label="Slide 3"></button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">RC: 8902603 · Registered &amp; Verified</p>
+        <h1>Your Key to <span class="gold-text" id="typed"></span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="lede" data-mr="lede">We connect serious buyers, sellers, investors and property owners through trusted, transparent and professionally managed real estate solutions — in no time.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="listings.html">Browse Listings</a>
+          <a class="btn btn-outline" href="services.html">Our Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO SEARCH -->
+<section class="hero-search">
+  <div class="container">
+    <form class="searchbar" id="home-search" style="margin-bottom:40px">
+     <div class="sb-tabs" role="tablist" aria-label="Buy or rent">
+     <button class="sb-tab active" data-htype="all" type="button">All</button>
+     <button class="sb-tab" data-htype="sale" type="button">Buy</button>
+     <button class="sb-tab" data-htype="rent" type="button">Rent</button>
+     <input type="hidden" id="hs-type" value="all" />
+     </div>
+     <div class="sb-field"><label for="hs-cat">Property type</label>
+     <select id="hs-cat">
+     <option value="all">All categories</option>
+     <option>Residential</option><option>Land</option><option>Commercial</option>
+     <option>Investment</option><option>Short-Let</option><option>Warehouse</option><option>Mixed-Use</option>
+     </select></div>
+     <div class="sb-field"><label for="hs-status">Status</label>
+     <select id="hs-status">
+     <option value="all">Any status</option>
+     <option value="new">New listings</option>
+     <option value="sale">For Sale</option>
+     <option value="rent">For Rent</option>
+     <option value="sold">Recently Sold</option>
+     </select></div>
+     <div class="sb-field" style="min-width:200px"><label for="hs-q">Location or keyword</label>
+     <input id="hs-q" type="search" placeholder="e.g. Lekki, duplex…" autocomplete="off" /></div>
+</form>
+    </div>
+  </div>
+</section>
+
+<!-- STATS (black band) -->
+<section class="stats-band">
+  <div class="container stats">
+    <div class="stat reveal" data-mr="stat1"><b>10+</b><span>Years of combined expertise</span></div>
+    <div class="stat reveal" data-mr="stat2"><b>500+</b><span>Properties transacted</span></div>
+    <div class="stat reveal" data-mr="stat3"><b>10</b><span>Professional service lines</span></div>
+    <div class="stat reveal" data-mr="stat4"><b>100%</b><span>Verified opportunities</span></div>
+  </div>
+</section>
+
+<!-- FEATURED LISTINGS PREVIEW -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Featured Opportunities</p>
+    <h2>Available <span class="gold-text">Listings</span></h2>
+    <p class="sub">Genuine, verified property opportunities — residential, land, commercial and investment.</p>
+   <div class="grid-3" id="featured-grid"></div>
+    <div style="text-align:center;margin-top:44px">
+      <a class="btn btn-black" href="listings.html">View All Listings →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FACEBOOK FEED -->
+<section class="section cream" id="fb-section">
+ <div class="container">
+  <p class="eyebrow">Fresh from our page</p>
+  <h2 class="section-title">Follow Us on <span class="gold-text">Facebook</span></h2>
+  <p class="sub" style="max-width:640px">Latest listings, updates and news from Mayor's Realty — posted live.</p>
+  <div class="fb-embed" id="fb-embed">
+   <div class="fb-page"
+     data-href="https://www.facebook.com/people/mayors-realty/61584492308660/"
+     data-tabs="timeline"
+     data-width="500"
+     data-height="600"
+     data-size="large"
+     data-hide-cover="false"
+     data-show-facepile="true"></div>
+  </div>
+  <div style="text-align:center;margin-top:22px">
+   <a class="btn btn-black" href="https://www.facebook.com/people/mayors-realty/61584492308660/" target="_blank" rel="noopener">Open our Facebook page →</a>
+  </div>
+ </div>
+</section>
+
+<!-- VIDEO TOURS -->
+<section class="section" id="video-section" hidden>
+ <div class="container">
+  <p class="eyebrow">See it before you visit</p>
+  <h2 class="section-title">Video <span class="gold-text">Tours</span></h2>
+  <div class="grid-3" id="video-grid"></div>
+ </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section cream">
+  <div class="container">
+    <p class="eyebrow">What We Do</p>
+    <h2>Ten service lines. <span class="gold-text">One standard.</span></h2>
+    <p class="sub">Integrity, transparency and professionalism in every deal.</p>
+    <div class="services-grid" id="services-preview"></div>
+    <div style="text-align:center;margin-top:44px">
+      <a class="btn btn-gold" href="services.html">See All Services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BUYERS / SELLERS -->
+<section class="section">
+  <div class="container duo">
+    <div class="duo-card reveal">
+      <h3>For Buyers &amp; Investors</h3>
+      <p>Discover carefully selected residential, commercial and land opportunities with the potential to support your lifestyle, business and long-term financial goals — with informed guidance to invest with confidence.</p>
+      <a class="btn btn-gold" href="listings.html">Explore Listings</a>
+    </div>
+    <div class="duo-card dark reveal">
+      <h3>For Sellers &amp; Property Owners</h3>
+      <p>Position your property for the right market with professional marketing, qualified buyer connections, documentation support and dependable management that protects and enhances your asset.</p>
+      <a class="btn btn-wa" href="https://wa.me/2347052564900" target="_blank" rel="noopener">List Your Property</a>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="banner">
+  <div class="container">
+    <h2 class="gold-text" data-mr="banner">Find it. Buy it. Own it.</h2>
+    <p>Mayor's Realty Global Limited — Your Key to Global Properties</p>
+  </div>
+</section>
+
+<!-- CONTACT TEASER -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Get In Touch</p>
+    <h2>Let's Talk <span class="gold-text">Property</span></h2>
+    <p class="sub">Fast responses on WhatsApp — that's how we connect the seller to the buyer, in no time.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>WhatsApp</h3>
+        <a class="line" data-mr="wa1" href="https://wa.me/2347052564900" target="_blank" rel="noopener">💬 0705 256 4900</a>
+        <a class="line" data-mr="wa2" href="https://wa.me/2347037446239" target="_blank" rel="noopener">💬 0703 744 6239</a>
+      </div>
+      <div class="contact-card">
+        <h3>Call</h3>
+        <a class="line" data-mr="p1" href="tel:+2349079939099">📞 0907 993 9099</a>
+        <a class="line" data-mr="p2" href="tel:+2347052564900">📞 0705 256 4900</a>
+        <a class="line" data-mr="p3" href="tel:+2347037446239">📞 0703 744 6239</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><b>MAYOR'S REALTY GLOBAL LIMITED</b> · RC: 8902603 · Integrity · Trust · Transparency · Professionalism · Excellence</p>
+    <p style="margin-top:8px">© <span id="year"></span> Mayor's Realty Global Limited. All rights reserved. · <a href="admin.html" style="color:var(--gold)">Agent Login</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2347052564900" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div id="fb-root"></div>
+<script>
+window.fbAsyncInit = function() { FB.init({ xfbml: true, version: "v21.0" }); };
+(function(d, s, id) {
+ var js, fjs = d.getElementsByTagName(s)[0];
+ if (d.getElementById(id)) return;
+ js = d.createElement(s); js.id = id;
+ js.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0";
+ fjs.parentNode.insertBefore(js, fjs);
+}(document, "script", "facebook-jssdk"));
+</script>
+<script src="services.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

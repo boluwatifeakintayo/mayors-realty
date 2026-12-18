@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Mayor's Realty</title>
+<link rel="icon" href="assets/logo-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+<style>
+:root {
+ --bg: #f6f4ef; --panel: #ffffff; --panel-2: #faf9f5; --line: #e5e0d3;
+ --gold: #a9821a; --gold-soft: rgba(169,130,26,.11); --text: #211d15; --muted: #7d7462;
+ --danger: #cf4a37; --ok: #1f9d55; --radius: 14px;
+ --font-body: "Manrope", system-ui, sans-serif; --font-display: "Playfair Display", serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; }
+.hidden { display: none !important; }
+a { color: var(--gold); }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea {
+ width: 100%; background: var(--panel-2); color: var(--text);
+ border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+ font-family: inherit; font-size: .9rem;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+textarea { resize: vertical; }
+.btn { display: inline-block; border: 0; border-radius: 10px; padding: 12px 20px; font-weight: 800; font-size: .88rem; text-decoration: none; }
+.btn-gold { background: linear-gradient(135deg, #d9b64a, #b08a1e); color: #fff; }
+.btn-gold:hover { filter: brightness(1.1); }
+.btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ---------- login ---------- */
+#login-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px;
+ background: radial-gradient(1200px 600px at 70% -10%, rgba(169,130,26,.10), transparent), var(--bg); }
+.login-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 38px 34px; }
+.login-card .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+.login-card .brand-row img { width: 44px; height: 44px; border-radius: 10px; }
+.login-card .brand-row b { font-family: var(--font-display); font-size: 1.05rem; display: block; }
+.login-card .brand-row span { color: var(--gold); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+.login-card h1 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 6px; }
+.login-card .sub { color: var(--muted); font-size: .85rem; margin-bottom: 24px; }
+.login-card label { display: block; font-size: .78rem; color: var(--muted); margin: 14px 0 5px; }
+.login-card .btn { width: 100%; margin-top: 22px; }
+.login-err { color: var(--danger); font-size: .8rem; margin-top: 12px; display: none; }
+.login-card .back { display: block; text-align: center; margin-top: 18px; font-size: .82rem; color: var(--muted); text-decoration: none; }
+.login-card .back:hover { color: var(--gold); }
+
+/* ---------- layout ---------- */
+#app { display: flex; min-height: 100vh; }
+.sidebar { width: 240px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--line);
+ display: flex; flex-direction: column; padding: 22px 14px; position: sticky; top: 0; height: 100vh; }
+.sidebar .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 20px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.sidebar .brand img { width: 38px; height: 38px; border-radius: 9px; }
+.sidebar .brand b { font-family: var(--font-display); font-size: .95rem; line-height: 1.1; display: block; }
+.sidebar .brand span { color: var(--gold); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+.nav-items { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.nav-btn { display: flex; align-items: center; gap: 11px; background: none; border: 0; color: var(--muted);
+ padding: 11px 12px; border-radius: 10px; font-size: .87rem; font-weight: 600; text-align: left; }
+.nav-btn:hover { color: var(--text); background: var(--panel-2); }
+.nav-btn.active { color: var(--gold); background: var(--gold-soft); }
+.nav-btn .badge { margin-left: auto; background: var(--gold); color: #fff; border-radius: 999px; font-size: .68rem; font-weight: 800; padding: 1px 7px; }
+.sidebar .foot { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 3px; }
+.sidebar .foot a, .sidebar .foot button { display: flex; align-items: center; gap: 11px; background: none; border: 0;
+ color: var(--muted); padding: 10px 12px; border-radius: 10px; font-size: .84rem; text-decoration: none; text-align: left; }
+.sidebar .foot a:hover, .sidebar .foot button:hover { color: var(--text); }
+
+.content { flex: 1; padding: 30px 34px 60px; min-width: 0; }
+.crumb { color: var(--gold); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+.page-title { font-family: var(--font-display); font-size: 1.9rem; margin: 6px 0 4px; }
+.page-sub { color: var(--muted); font-size: .88rem; margin-bottom: 26px; }
+
+/* ---------- cards / panels ---------- */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 26px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.tile span { color: var(--muted); font-size: .74rem; display: block; margin-bottom: 6px; }
+.tile b { font-family: var(--font-display); font-size: 1.8rem; color: var(--gold); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+.panel h2 { font-family: var(--font-display); color: var(--gold); font-size: 1.15rem; margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.form-grid label { font-size: .76rem; color: var(--muted); display: block; margin-bottom: 4px; }
+.form-full { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.set-section { color: var(--gold); font-family: var(--font-display); font-size: 1rem; margin: 26px 0 12px; border-top: 1px solid var(--line); padding-top: 18px; }
+
+/* ---------- tables ---------- */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+th { text-align: left; color: var(--gold); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 12px 8px; border-bottom: 1px solid var(--gold-soft); vertical-align: middle; }
+td select { width: auto; padding: 6px 8px; }
+.row-btn { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 12px; font-size: .76rem; }
+.row-btn:hover { border-color: var(--gold); color: var(--gold); }
+.row-btn.del:hover { border-color: var(--danger); color: var(--danger); }
+.empty { color: var(--muted); font-size: .85rem; padding: 14px 0; }
+
+/* ---------- misc ---------- */
+.photo-box { border: 1px dashed var(--line); border-radius: 12px; padding: 14px; }
+.upload-btn { display: inline-block; background: var(--panel-2); border: 1px solid var(--line); color: var(--gold); border-radius: 10px; padding: 10px 16px; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.upload-btn:hover { border-color: var(--gold); }
+#e-photo-prev { margin-top: 12px; }
+#e-photo-prev img { width: 100%; max-height: 160px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+#e-photo-prev .row-btn { margin-top: 8px; }
+.hint { color: var(--muted); font-size: .72rem; margin: 12px 0 4px; }
+.quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.quick-card { display: flex; justify-content: space-between; align-items: center; background: var(--panel-2);
+ border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; color: var(--text); font-weight: 700; font-size: .88rem;
+ background: none; text-align: left; }
+.quick-card:hover { border-color: var(--gold); color: var(--gold); }
+.quick-card span { color: var(--gold); font-size: 1.1rem; }
+.fb-import-box { border: 1px dashed var(--line); border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+.fb-import-box label { display: block; font-weight: 800; font-size: .8rem; color: var(--gold); margin-bottom: 8px; }
+.svc-editor { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.svc-editor b { display: block; margin-bottom: 8px; font-size: .85rem; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.media-item { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel-2); }
+.media-item img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.media-item .cap { padding: 8px 10px; font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-row { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--gold-soft); font-size: .84rem; }
+.log-row time { color: var(--muted); font-size: .74rem; white-space: nowrap; min-width: 130px; }
+.toast { position: fixed; bottom: 22px; right: 22px; background: #211d15; color: #fff; font-weight: 800;
+ padding: 12px 18px; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.5); z-index: 50; }
+
+@media (max-width: 900px) {
+ #app { flex-direction: column; }
+ .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px; }
+ .sidebar .brand { border: 0; margin: 0; padding: 0 8px 0 0; }
+ .nav-items { flex-direction: row; flex-wrap: wrap; }
+ .sidebar .foot { flex-direction: row; border: 0; padding: 0; }
+ .content { padding: 20px 16px 50px; }
+ .tiles { grid-template-columns: repeat(2, 1fr); }
+ .form-grid, .quick-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen" class="hidden">
+ <form class="login-card" id="login-form">
+  <div class="brand-row">
+   <img src="assets/logo-mark.png" alt="Logo" />
+   <div><b>Mayor's Realty</b><span>Admin Console</span></div>
+  </div>
+  <h1>Welcome back.</h1>
+  <p class="sub">Sign in to manage the Mayor's Realty website.</p>
+  <label for="li-email">Email address</label>
+  <input type="email" id="li-email" autocomplete="username" placeholder="admin@mayorsrealty.com" />
+  <label for="li-pw">Password</label>
+  <input type="password" id="li-pw" autocomplete="current-password" />
+  <button class="btn btn-gold" type="submit">Sign in →</button>
+  <p class="login-err" id="login-err">Incorrect email or password.</p>
+  <a class="back" href="index.html">← Back to public website</a>
+ </form>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+ <aside class="sidebar">
+  <div class="brand">
+   <img src="assets/logo-mark.png" alt="Logo" />
+   <div><b>Mayor's Realty</b><span>Administration</span></div>
+  </div>
+  <nav class="nav-items">
+   <button class="nav-btn active" data-view="overview">▦ Overview</button>
+   <button class="nav-btn" data-view="listings">🏠 Listings</button>
+   <button class="nav-btn" data-view="enquiries">✉ Enquiries <span class="badge hidden" id="inq-badge">0</span></button>
+   <button class="nav-btn" data-view="services">⚙ Services</button>
+   <button class="nav-btn" data-view="settings">✦ Site settings</button>
+   <button class="nav-btn" data-view="media">🖼 Media</button>
+   <button class="nav-btn" data-view="account">👤 Account</button>
+   <button class="nav-btn" data-view="log">◷ Activity log</button>
+  </nav>
+  <div class="foot">
+   <a href="index.html" target="_blank">↗ View website</a>
+   <button id="logout-btn">⇥ Sign out</button>
+  </div>
+ </aside>
+
+ <main class="content">
+
+  <!-- OVERVIEW -->
+  <section id="view-overview" class="view">
+   <p class="crumb">Mayor's Realty / Admin</p>
+   <h1 class="page-title">Dashboard overview</h1>
+   <p class="page-sub">Manage your public website from one place.</p>
+   <div class="tiles" id="tiles"></div>
+   <div class="panel">
+    <h2>Recent enquiries</h2>
+    <div class="tbl-wrap">
+     <table>
+      <thead><tr><th>Name</th><th>Interested in</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody id="recent-inq"></tbody>
+     </table>
+     <p class="empty" id="recent-inq-empty">No enquiries yet.</p>
+    </div>
+   </div>
+   <div class="panel">
+    <h2>Quick actions</h2>
+    <div class="quick-grid">
+     <button class="quick-card" data-goto="listings">Add / manage property <span>→</span></button>
+     <button class="quick-card" data-goto="services">Edit service pages <span>→</span></button>
+     <button class="quick-card" data-goto="settings">Update contact details <span>→</span></button>
+    </div>
+   </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section id="view-listings" class="view hidden">
+   <p class="crumb">Mayor's Realty / Listings</p>
+   <h1 class="page-title">Properties</h1>
+   <p class="page-sub">Add, edit and publish properties. Photos are resized and stored with the listing.</p>
+   <div class="panel">
+    <h2 id="form-title">Add New Property</h2>
+ <div class="fb-import-box">
+ <label for="fb-paste">⚡ Import from Facebook post</label>
+ <textarea id="fb-paste" rows="4" placeholder="Paste the Facebook post text here… e.g.\n🏡 4-Bedroom Duplex for sale in Lekki Phase 1\n💰 ₦120,000,00\n📞 0705 256 4900"></textarea>
+ <button class="btn btn-gold" id="fb-import-btn" type="button" style="margin-top:10px">Fill form from post</button>
+ <span id="fb-import-msg" style="color:var(--ok);font-weight:700;margin-left:10px"></span>
+ </div>
+    <div class="form-grid">
+     <div><label>Title *</label><input id="e-title" placeholder="e.g. 4-Bedroom Duplex with BQ" /></div>
+     <div><label>Location *</label><input id="e-location" placeholder="e.g. Lekki, Lagos" /></div>
+     <div>
+      <label>Listing type *</label>
+      <select id="e-type"><option value="sale">For Sale</option><option value="rent">For Rent</option></select>
+     </div>
+     <div>
+      <label>Status badge *</label>
+      <select id="e-status">
+       <option value="new">NEW (gold badge)</option>
+       <option value="sale">FOR SALE</option>
+       <option value="rent">FOR RENT</option>
+       <option value="sold">SOLD (deal closed)</option>
+      </select>
+     </div>
+     <div><label>Price</label><input id="e-price" placeholder="e.g. ₦95,000,000 or SOLD" /></div>
+     <div>
+      <label>Category</label>
+      <select id="e-category"><option>Residential</option><option>Land</option><option>Commercial</option><option>Investment</option><option>Short-Let</option><option>Warehouse</option><option>Mixed-Use</option></select>
+     </div>
+     <div><label>Beds</label><input id="e-beds" type="number" min="0" value="0" /></div>
+     <div><label>Baths</label><input id="e-baths" type="number" min="0" value="0" /></div>
+     <div><label>Size (m²)</label><input id="e-sqm" type="number" min="0" value="0" /></div>
+     <div class="photo-box">
+      <label>Property photo *</label>
+      <label class="upload-btn" for="e-photo">📷 Choose photo from device</label>
+      <input type="file" id="e-photo" accept="image/*" class="hidden" />
+      <div id="e-photo-prev" class="hidden">
+       <img id="e-photo-img" alt="Photo preview" />
+       <button type="button" class="row-btn del" id="e-photo-remove">Remove photo</button>
+      </div>
+      <p class="hint">…or paste an image link instead:</p>
+      <input id="e-image" placeholder="https://… (optional)" />
+     
+    <div class="photo-box">
+     <label>Video tour (YouTube or Vimeo link)</label>
+     <input id="e-video" placeholder="https://youtube.com/watch?v=… (optional)" />
+     <p class="hint">…or upload a video file from your device:</p>
+     <label class="upload-btn" for="e-video-file">🎬 Choose video from device</label>
+     <input type="file" id="e-video-file" accept="video/*" class="hidden" />
+     <p class="hint">Videos are stored on this computer (browser storage) and play inside the property popup.</p>
+    </div></div>
+     <textarea id="e-desc" placeholder="Short description (optional)" style="grid-column:1/-1"></textarea>
+     <div class="form-full">
+      <button class="btn btn-gold" id="save-btn">Save Property</button>
+      <button class="btn btn-ghost hidden" id="cancel-btn">Cancel edit</button>
+     </div>
+    </div>
+   </div>
+   <div class="panel">
+    <h2>All properties <span id="count" style="color:var(--muted);font-size:.85rem"></span></h2>
+    <div class="tbl-wrap">
+     <table>
+      <thead><tr><th>ID</th><th>Title</th><th>Location</th><th>Status</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+     </table>
+    </div>
+    <div class="form-full" style="margin-top:20px">
+     <button class="btn btn-ghost" id="export-btn">⬇ Export listings.json (for publishing)</button>
+    </div>
+   </div>
+  </section>
+
+  <!-- ENQUIRIES -->
+  <section id="view-enquiries" class="view hidden">
+   <p class="crumb">Mayor's Realty / Enquiries</p>
+   <h1 class="page-title">Enquiries inbox <span id="inq-count" style="color:var(--muted);font-size:.9rem"></span></h1>
+   <p class="page-sub">Messages submitted from the contact form and property cards.</p>
+   <div class="panel">
+    <div class="tbl-wrap">
+     <table>
+      <thead><tr><th>Date</th><th>Name</th><th>Contact</th><th>Interested in</th><th>Message</th><th></th></tr></thead>
+      <tbody id="inq-rows"></tbody>
+     </table>
+     <p class="empty" id="inq-empty">No enquiries yet — they'll appear here when visitors submit the contact form.</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="view-services" class="view hidden">
+   <p class="crumb">Mayor's Realty / Services</p>
+   <h1 class="page-title">Services</h1>
+   <p class="page-sub">Edit the title, tagline and description of any of the 10 service pages. Leave a field blank to keep the default.</p>
+   <div class="panel"><div id="svc-editors"></div>
+    <div class="form-full" style="margin-top:16px">
+     <button class="btn btn-gold" id="svc-save">Save services</button>
+    </div>
+   </div>
+  </section>
+
+  <!-- SITE SETTINGS -->
+  <section id="view-settings" class="view hidden">
+   <p class="crumb">Mayor's Realty / Settings</p>
+   <h1 class="page-title">Site settings</h1>
+   <p class="page-sub">Changes here update the public website — WhatsApp links, phone numbers, the hero sentence, the banner, the About page and the home-page stats.</p>
+   <div class="panel">
+    <div class="form-grid">
+     <div><label>Main WhatsApp (display)</label><input id="s-wa1" placeholder="0705 256 4900" /></div>
+     <div><label>Second WhatsApp (display)</label><input id="s-wa2" placeholder="0703 744 6239" /></div>
+     <div><label>Phone 1 (display)</label><input id="s-p1" placeholder="0907 993 9099" /></div>
+     <div><label>Phone 2 (display)</label><input id="s-p2" placeholder="0705 256 4900" /></div>
+     <div><label>Phone 3 (display)</label><input id="s-p3" placeholder="0703 744 6239" /></div>
+     <div><label>Hero sentence</label><input id="s-lede" placeholder="We connect serious buyers…" /></div>
+     <div style="grid-column:1/-1"><label>Banner slogan</label><input id="s-banner" placeholder="Find it. Buy it. Own it." /></div>
+    </div>
+    <h3 class="set-section">Home-page stats (number and label, e.g. "10+ / Years of combined expertise")</h3>
+    <div class="form-grid">
+     <div><label>Stat 1</label><input id="s-stat1" /></div>
+     <div><label>Stat 2</label><input id="s-stat2" /></div>
+     <div><label>Stat 3</label><input id="s-stat3" /></div>
+     <div><label>Stat 4</label><input id="s-stat4" /></div>
+    </div>
+    <h3 class="set-section">About page</h3>
+    <div class="form-grid">
+     <div style="grid-column:1/-1"><label>About heading</label><input id="s-about-title" placeholder="More Than Buying & Selling — Building Wealth…" /></div>
+     <div style="grid-column:1/-1"><label>Paragraph 1</label><textarea id="s-about-p1" rows="3"></textarea></div>
+     <div style="grid-column:1/-1"><label>Paragraph 2</label><textarea id="s-about-p2" rows="3"></textarea></div>
+     <div style="grid-column:1/-1"><label>Paragraph 3</label><textarea id="s-about-p3" rows="3"></textarea></div>
+     <div style="grid-column:1/-1"><label>Mission statement</label><textarea id="s-about-mission" rows="2"></textarea></div>
+     <div style="grid-column:1/-1"><label>Vision statement</label><textarea id="s-about-vision" rows="2"></textarea></div>
+    </div>
+    <div class="form-full" style="margin-top:20px">
+     <button class="btn btn-gold" id="settings-btn">Save settings</button>
+    </div>
+   </div>
+  </section>
+
+  <!-- MEDIA -->
+  <section id="view-media" class="view hidden">
+   <p class="crumb">Mayor's Realty / Media</p>
+   <h1 class="page-title">Media assets</h1>
+   <p class="page-sub">Photos currently used by your listings. To replace a photo, edit the listing.</p>
+   <div class="panel"><div class="media-grid" id="media-grid"></div><p class="empty" id="media-empty">No photos yet.</p></div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section id="view-account" class="view hidden">
+   <p class="crumb">Mayor's Realty / Account</p>
+   <h1 class="page-title">Account</h1>
+   <p class="page-sub">Change the email and password used to sign in to this dashboard.</p>
+   <div class="panel" style="max-width:460px">
+    <div class="form-grid" style="grid-template-columns:1fr">
+     <div><label>Admin email</label><input type="email" id="acc-email" /></div>
+     <div><label>New password (leave blank to keep current)</label><input type="password" id="acc-pw" autocomplete="new-password" /></div>
+     <div><label>Current password (to confirm changes)</label><input type="password" id="acc-cur" autocomplete="current-password" /></div>
+     <div class="form-full"><button class="btn btn-gold" id="acc-save">Update account</button></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ACTIVITY LOG -->
+  <section id="view-log" class="view hidden">
+   <p class="crumb">Mayor's Realty / Activity</p>
+   <h1 class="page-title">Activity log</h1>
+   <p class="page-sub">A history of changes made from this dashboard (most recent first).</p>
+   <div class="panel" id="log-list"></div>
+  </section>
+
+ </main>
+</div>
+
+<script src="services.js?v=2"></script>
+<script src="admin.js?v=2"></script>
+</body>
+</html>

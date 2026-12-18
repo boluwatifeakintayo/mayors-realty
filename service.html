@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Service — Mayor's Realty Global Limited</title>
+<meta name="description" content="Professional real estate services by Mayor's Realty Global Limited (RC: 8902603)." />
+<link rel="icon" href="assets/logo-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-mark.png" alt="Mayor's Realty logo" />
+      <div class="brand-name">Mayor's Realty<span>Global Limited</span></div>
+    </a>
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn-wa" href="https://wa.me/2347052564900" target="_blank" rel="noopener">WhatsApp Us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero hero-service">
+  <div class="container">
+    <p class="eyebrow" id="svc-num">Service</p>
+    <h1 id="svc-title">Loading…</h1>
+    <p class="lede" id="svc-tagline"></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container svc-grid">
+    <div>
+      <p class="sub" id="svc-desc" style="margin-bottom:2rem"></p>
+      <div class="svc-points" id="svc-points"></div>
+    </div>
+    <aside class="svc-side">
+      <div class="svc-cta-card">
+        <h3 id="svc-cta">Ready to start?</h3>
+        <p>Message us on WhatsApp — fast, direct responses from the Mayor's Realty team.</p>
+        <a class="btn btn-gold" id="svc-wa" href="#" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+      </div>
+      <div class="other-services">
+        <p class="eyebrow" style="margin-bottom:.4rem">Other services</p>
+        <div id="svc-others"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><b>MAYOR'S REALTY GLOBAL LIMITED</b> · RC: 8902603 · Integrity · Trust · Transparency · Professionalism · Excellence</p>
+    <p style="margin-top:8px">© <span id="year"></span> All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2347052564900" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script src="services.js"></script>
+<script src="app.js"></script>
+<script>
+applySettings();
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const slug = new URLSearchParams(location.search).get("id") || SERVICES[0].slug;
+const s = SERVICES.find(x => x.slug === slug) || SERVICES[0];
+
+document.title = `${s.title} — Mayor's Realty Global Limited`;
+document.getElementById("svc-num").textContent = `Service ${s.num} of 10`;
+document.getElementById("svc-title").innerHTML = `${esc(s.title)}`;
+document.getElementById("svc-tagline").textContent = s.tagline;
+document.getElementById("svc-desc").textContent = s.desc;
+document.getElementById("svc-cta").textContent = s.cta;
+document.getElementById("svc-wa").href = `https://wa.me/2347052564900?text=${encodeURIComponent(`Hello Mayor's Realty, I'd like to know more about your ${s.title} service.`)}`;
+document.getElementById("svc-points").innerHTML = s.points.map(([t, d]) => `
+  <div class="svc-point"><span class="tick">◆</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("");
+document.getElementById("svc-others").innerHTML = SERVICES
+  .filter(x => x.slug !== s.slug)
+  .map(x => `<a href="service.html?id=${x.slug}">${x.num} · ${esc(x.title)}</a>`).join("");
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

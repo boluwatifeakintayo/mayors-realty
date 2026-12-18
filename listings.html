@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Property Listings — Mayor's Realty Global Limited</title>
+<meta name="description" content="Browse verified residential, land, commercial and investment properties by Mayor's Realty Global Limited." />
+<link rel="icon" href="assets/logo-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-mark.png" alt="Mayor's Realty logo" />
+      <div class="brand-name">Mayor's Realty<span>Global Limited</span></div>
+    </a>
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="listings.html" style="color:var(--ink)">Listings</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn-wa" href="https://wa.me/2347052564900" target="_blank" rel="noopener">WhatsApp Us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero listings-head" style="padding-bottom:20px">
+  <div class="container">
+    <p class="eyebrow">Featured Opportunities</p>
+    <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:800">Available <span class="gold-text">Listings</span></h1>
+    <p class="lede" style="color:#b8b2a2;max-width:620px;margin-top:.8rem">Genuine, verified property opportunities — residential, land, commercial and investment. Filter to find what fits your goal, then tap any card for full details.</p>
+  </div>
+</section>
+
+<section class="section listings-dark" style="padding-top:56px">
+  <div class="container">
+    <div class="searchbar" style="margin-bottom:44px">
+      <div class="sb-tabs" role="tablist" aria-label="Buy or rent">
+        <button class="sb-tab active" data-type="all" type="button">All</button>
+        <button class="sb-tab" data-type="sale" type="button">Buy</button>
+        <button class="sb-tab" data-type="rent" type="button">Rent</button>
+        <input type="hidden" id="f-type" value="all" />
+      </div>
+      <div class="sb-field"><label for="f-category">Property type</label>
+        <select id="f-category">
+          <option value="all">All categories</option>
+          <option>Residential</option>
+          <option>Land</option>
+          <option>Commercial</option>
+          <option>Investment</option>
+          <option>Short-Let</option>
+          <option>Warehouse</option>
+          <option>Mixed-Use</option>
+        </select>
+      </div>
+      <div class="sb-field"><label for="f-status">Status</label>
+        <select id="f-status">
+          <option value="all">Any status</option>
+          <option value="new">New listings</option>
+          <option value="sale">For Sale</option>
+          <option value="rent">For Rent</option>
+          <option value="sold">Recently Sold</option>
+        </select>
+      </div>
+      <div class="sb-field" style="min-width:200px"><label for="f-search">Location or keyword</label>
+        <input id="f-search" type="search" placeholder="e.g. Lekki, duplex…" />
+      </div>
+    </div>
+    <div class="grid-3" id="listings-grid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><b>MAYOR'S REALTY GLOBAL LIMITED</b> · RC: 8902603 · Integrity · Trust · Transparency · Professionalism · Excellence</p>
+    <p style="margin-top:8px">© <span id="year"></span> All rights reserved. · <a href="admin.html" style="color:var(--gold)">Agent Login</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2347052564900" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

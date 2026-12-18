@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us — Mayor's Realty Global Limited</title>
+<meta name="description" content="Reach Mayor's Realty Global Limited on WhatsApp or phone — fast, direct responses from the team." />
+<link rel="icon" href="assets/logo-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-mark.png" alt="Mayor's Realty logo" />
+      <div class="brand-name">Mayor's Realty<span>Global Limited</span></div>
+    </a>
+    <button class="nav-burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html" style="color:var(--ink)">Contact</a>
+      <a class="btn btn-wa" href="https://wa.me/2347052564900" target="_blank" rel="noopener">WhatsApp Us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero hero-contact">
+  <div class="container">
+    <p class="eyebrow">Get In Touch</p>
+    <h1>Let's Talk <span class="gold-text">Property</span></h1>
+    <p class="lede">Fast responses on WhatsApp — that's how we connect the seller to the buyer, in no time.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:70px">
+  <div class="container contact-grid" style="align-items:start">
+    <div style="display:grid;gap:24px">
+      <div class="contact-card reveal">
+        <h3>WhatsApp</h3>
+        <a class="line" data-mr="wa1" href="https://wa.me/2347052564900" target="_blank" rel="noopener">💬 0705 256 4900</a>
+        <a class="line" data-mr="wa2" href="https://wa.me/2347037446239" target="_blank" rel="noopener">💬 0703 744 6239</a>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Call</h3>
+        <a class="line" data-mr="p1" href="tel:+2349079939099">📞 0907 993 9099</a>
+        <a class="line" data-mr="p2" href="tel:+2347052564900">📞 0705 256 4900</a>
+        <a class="line" data-mr="p3" href="tel:+2347037446239">📞 0703 744 6239</a>
+      </div>
+      <div class="contact-card reveal" style="border-left:3px solid var(--gold)">
+        <h3>Why not both?</h3>
+        <p style="color:var(--muted);font-size:.88rem">Submit the form to drop it in the Mayor's Realty inbox — then tap "Send on WhatsApp too" for the fastest possible reply.</p>
+      </div>
+    </div>
+
+    <!-- ENQUIRY FORM -->
+    <form class="contact-card enquiry-form reveal" id="enquiry-form" novalidate>
+      <h3>Send an Enquiry</h3>
+      <label for="eq-name">Full name *</label>
+      <input id="eq-name" required placeholder="e.g. Chinedu Okafor" autocomplete="name" />
+      <label for="eq-phone">Phone / WhatsApp *</label>
+      <input id="eq-phone" required placeholder="e.g. 0801 234 5678" autocomplete="tel" />
+      <label for="eq-email">Email (optional)</label>
+      <input id="eq-email" type="email" placeholder="you@email.com" autocomplete="email" />
+      <label for="eq-interest">Interested in</label>
+      <select id="eq-interest">
+        <option value="">General enquiry</option>
+        <option>Buying a property</option>
+        <option>Selling / listing a property</option>
+        <option>Land investment</option>
+        <option>Commercial property</option>
+        <option>Joint venture</option>
+        <option>Short-let / Airbnb management</option>
+        <option>Property management</option>
+        <option>Building materials</option>
+        <option>Investment advisory</option>
+      </select>
+      <label for="eq-property">Property ID (if about a listing)</label>
+      <input id="eq-property" placeholder="e.g. MR-001" />
+      <label for="eq-message">Message *</label>
+      <textarea id="eq-message" required rows="4" placeholder="Tell us what you're looking for…"></textarea>
+      <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center;margin-top:6px">Submit Enquiry</button>
+      <p id="eq-done" class="hidden" style="color:var(--green);font-weight:700;font-size:.9rem;margin-top:12px">✓ Enquiry received! The Mayor's Realty team will respond shortly.</p>
+      <a id="eq-wa" class="btn btn-wa hidden" style="width:100%;justify-content:center;margin-top:10px" target="_blank" rel="noopener">💬 Send on WhatsApp too</a>
+ <a id="eq-email-link" class="btn btn-ghost hidden" style="margin-top:10px"></a>
+      <p id="eq-err" class="hidden" style="color:var(--danger);font-size:.85rem;margin-top:10px">Please fill in name, phone and message.</p>
+    </form>
+  </div>
+  <div class="container" style="margin-top:40px">
+    <div class="banner" style="border-radius:var(--radius);padding:70px 0">
+      <h2 class="gold-text" style="font-size:clamp(1.6rem,3.4vw,2.6rem)">We connect the seller to the buyer — in no time.</h2>
+      <p>Trust is our cornerstone</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><b>MAYOR'S REALTY GLOBAL LIMITED</b> · RC: 8902603</p>
+    <p style="margin-top:8px">© <span id="year"></span> All rights reserved. · <a href="admin.html" style="color:var(--gold)">Agent Login</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2347052564900" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script src="services.js"></script>
+<script src="app.js"></script>
+<script>
+/* enquiry form → keeps a copy in the admin inbox AND sends the enquiry straight
+ to Mayor's Realty on WhatsApp + email, so no message can be missed. */
+document.getElementById("enquiry-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("eq-name").value.trim();
+  const phone = document.getElementById("eq-phone").value.trim();
+  const message = document.getElementById("eq-message").value.trim();
+  const err = document.getElementById("eq-err");
+  if (!name || !phone || !message) { err.classList.remove("hidden"); return; }
+  err.classList.add("hidden");
+
+  const enquiry = {
+    id: "EQ-" + Date.now(),
+    name, phone,
+    email: document.getElementById("eq-email").value.trim(),
+    interest: document.getElementById("eq-interest").value,
+    propertyId: document.getElementById("eq-property").value.trim(),
+    message,
+    date: new Date().toISOString(),
+    read: false
+  };
+  const list = JSON.parse(localStorage.getItem("mr-inquiries") || "[]");
+  list.unshift(enquiry);
+  localStorage.setItem("mr-inquiries", JSON.stringify(list));
+
+  document.getElementById("eq-done").classList.remove("hidden");
+
+  const waText = encodeURIComponent(`Hello Mayor's Realty! I'm ${name} (${phone}).${enquiry.email ? " Email: " + enquiry.email + "." : ""} ${enquiry.interest ? enquiry.interest + ". " : ""}${enquiry.propertyId ? "Re: " + enquiry.propertyId + ". " : ""}${message}`);
+  const wa = document.getElementById("eq-wa");
+  wa.href = `https://wa.me/2347052564900?text=${waText}`;
+  wa.classList.remove("hidden");
+  wa.textContent = "📲 Send on WhatsApp now →";
+
+  // email handoff opens with everything pre-filled
+  const em = document.getElementById("eq-email-link");
+  const subject = encodeURIComponent(`New enquiry: ${enquiry.interest || "General"}${enquiry.propertyId ? " — " + enquiry.propertyId : ""}`);
+  const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${enquiry.email || "-"}\nInterested in: ${enquiry.interest || "-"}\nProperty: ${enquiry.propertyId || "-"}\n\n${message}`);
+  em.href = `mailto:mayorsrealtyglobal@gmail.com?subject=${subject}&body=${body}`;
+  em.classList.remove("hidden");
+  em.textContent = "✉️ Or email us →";
+
+  // auto-open WhatsApp so the enquiry reaches us immediately
+  setTimeout(() => { window.open(wa.href, "_blank"); }, 400);
+
+  e.target.querySelectorAll("input, textarea").forEach(f => f.value = "");
+  document.getElementById("eq-interest").value = "";
+});
+</script>
+</body>
+</html>
